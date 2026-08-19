@@ -13,11 +13,11 @@ backup_command() {
     virsh dumpxml "$vm" >"$dest/$vm.xml"
     virsh domblklist "$vm" --details >"$dest/block-devices.txt"
 
-    while read -r _type device _target source; do
+    while read -r device _target source; do
         [[ "$device" == "disk" && -f "$source" ]] || continue
         echo "Copying $source"
         cp --reflink=auto --sparse=always "$source" "$dest/"
-    done < <(virsh domblklist "$vm" --details | awk 'NR>2 {print $2, $3, $4, $5}')
+    done < <(virsh domblklist "$vm" --details | awk 'NR>2 {print $2, $3, $4}')
 
     ok "Backup saved to $dest"
 }

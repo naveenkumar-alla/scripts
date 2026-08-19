@@ -32,11 +32,13 @@ Usage:
   $(basename "$0") create
   $(basename "$0") monitor [vm]
   $(basename "$0") console <vm>
+  $(basename "$0") ssh <vm>
 
 Examples:
   $(basename "$0") list --all
   $(basename "$0") snapshot create ubuntu01 before-upgrade
   $(basename "$0") backup ubuntu01
+  $(basename "$0") ssh ubuntu01
 EOF
 }
 

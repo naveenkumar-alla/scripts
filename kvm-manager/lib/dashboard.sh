@@ -11,7 +11,9 @@ dashboard_vm_names() {
     local vm
 
     while IFS= read -r vm; do
-        [[ "$filter" == "--running" || "$FILTER_RUNNING_ONLY" != "true" || "$(vm_state "$vm")" == "running" ]] || continue
+        if [[ "$filter" == "--running" || "$FILTER_RUNNING_ONLY" == "true" ]]; then
+            [[ "$(vm_state "$vm")" == "running" ]] || continue
+        fi
         printf '%s\n' "$vm"
     done < <(vm_list_names)
 }
@@ -121,7 +123,7 @@ dashboard_menu() {
             9) network_command "$vm" ;;
             10) monitor_command "$vm" ;;
             11) console_command "$vm" ;;
-	    12) ssh_command  ;;
+            12) ssh_command "$vm" ;;
             13) power_command delete "$vm" ;;
             14) continue ;;
             *) echo "Invalid option." ;;
