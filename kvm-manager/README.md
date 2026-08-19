@@ -50,7 +50,7 @@ Package names can vary by distribution and release.
 ## Installation
 
 ```bash
-git clone https://github.com/naveenkumar-alla/kvm-manager.git
+git clone https://github.com/naveenkumar-alla/scripts.git
 cd kvm-manager
 chmod +x kvm-manager.sh
 ./kvm-manager.sh --help
