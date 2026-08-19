@@ -1,0 +1,12 @@
+# Runtime data
+logs/*
+backups/*
+
+# Keep empty runtime directories in fresh clones
+!logs/.gitkeep
+!backups/.gitkeep
+
+# Editor and OS files
+.DS_Store
+*.swp
+*~
